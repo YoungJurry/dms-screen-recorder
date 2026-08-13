@@ -6,7 +6,7 @@ import "./services" as Services
 
 PluginSettings {
     id: root
-    pluginId: "screenRecorder"
+    pluginId: "screenRecorderYS"
 
     Component.onCompleted: Services.RecorderService.refreshCapabilities()
 

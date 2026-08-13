@@ -1,4 +1,4 @@
-# Screen Recorder for DankMaterialShell
+# Screen Recorder YS for DankMaterialShell
 
 A lightweight Wayland screen-recording widget for DankMaterialShell powered by [GPU Screen Recorder](https://git.dec05eba.com/gpu-screen-recorder/about/).
 
@@ -48,11 +48,11 @@ git clone https://github.com/smithyyang/dms-screen-recorder.git screenRecorder
 dms restart
 ```
 
-Then enable **Screen Recorder** from DMS Settings → Plugins and add it to DankBar.
+Then enable **Screen Recorder YS** from DMS Settings → Plugins and add it to DankBar.
 
 ## Usage
 
-1. Enable **Screen Recorder** in DMS Settings → Plugins.
+1. Enable **Screen Recorder YS** in DMS Settings → Plugins.
 2. Add the widget to DankBar.
 3. Click the video-camera icon.
 4. Select a monitor and start recording.

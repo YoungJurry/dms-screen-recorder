@@ -1,0 +1,14 @@
+{
+  "id": "screenRecorder",
+  "name": "Screen Recorder",
+  "description": "Record a selected Wayland monitor with configurable VFR, quality, resolution, cursor, system audio, and microphone using GPU Screen Recorder.",
+  "version": "1.0.0",
+  "author": "youngshine",
+  "icon": "videocam",
+  "type": "widget",
+  "component": "./ScreenRecorderWidget.qml",
+  "settings": "./ScreenRecorderSettings.qml",
+  "capabilities": ["dankbar-widget"],
+  "permissions": ["settings_read", "settings_write", "process"],
+  "requires": ">=1.2.0"
+}

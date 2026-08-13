@@ -30,21 +30,69 @@ The demo was recorded with this plugin itself at 2560×1440, 60 FPS maximum, Ver
 
 - DankMaterialShell 1.2 or newer
 - Wayland
-- `gpu-screen-recorder` 5.10 or newer
+- `gpu-screen-recorder` 5.10 or newer on `PATH`
 - PipeWire/PulseAudio for audio recording
 
-On Arch/CachyOS:
+### Installing gpu-screen-recorder
+
+The recording backend is [GPU Screen Recorder](https://git.dec05eba.com/gpu-screen-recorder/about/). Install it for your distribution:
+
+**Arch Linux / CachyOS / EndeavourOS** (official repositories):
 
 ```bash
 sudo pacman -S gpu-screen-recorder
 ```
+
+**Fedora** (community COPR):
+
+```bash
+sudo dnf copr enable brycensranch/gpu-screen-recorder-git
+sudo dnf install gpu-screen-recorder
+```
+
+**Ubuntu / Debian** (community package):
+
+```bash
+sudo apt install gpu-screen-recorder-cli
+```
+
+**NixOS** (nixpkgs):
+
+```nix
+{ config, pkgs, ... }: {
+  programs.gpu-screen-recorder.enable = true;
+  environment.systemPackages = with pkgs; [ gpu-screen-recorder ];
+}
+```
+
+**openSUSE**: install `gpu-screen-recorder` from the [openSUSE software repository](https://software.opensuse.org/package/gpu-screen-recorder).
+
+**Other distributions** — Flatpak (official):
+
+```bash
+flatpak install --system flathub com.dec05eba.gpu_screen_recorder
+```
+
+or build from source:
+
+```bash
+git clone https://git.dec05eba.com/gpu-screen-recorder
+cd gpu-screen-recorder
+sudo ./install.sh
+```
+
+> The plugin runs `gpu-screen-recorder` from `PATH`. If you installed the Flatpak, create a wrapper so the CLI is reachable:
+>
+> ```bash
+> printf '#!/bin/sh\nexec flatpak run --command=gpu-screen-recorder com.dec05eba.gpu_screen_recorder "$@"\n' > ~/.local/bin/gpu-screen-recorder && chmod +x ~/.local/bin/gpu-screen-recorder
+> ```
 
 ## Installation
 
 ```bash
 mkdir -p ~/.config/DankMaterialShell/plugins
 cd ~/.config/DankMaterialShell/plugins
-git clone https://github.com/smithyyang/dms-screen-recorder.git screenRecorder
+git clone https://github.com/smithyyang/dms-screen-recorder.git screenRecorderYS
 dms restart
 ```
 

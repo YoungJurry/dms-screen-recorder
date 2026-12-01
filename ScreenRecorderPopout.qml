@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "./services" as Services
 
 PopoutComponent {
@@ -73,7 +74,7 @@ PopoutComponent {
         implicitHeight: Math.min(contentColumn.implicitHeight, root.maxContentHeight)
         height: implicitHeight
 
-        DankFlickable {
+        DFlickable {
             anchors.fill: parent
             contentWidth: width
             contentHeight: contentColumn.implicitHeight
@@ -100,7 +101,7 @@ PopoutComponent {
                         RowLayout {
                             width: parent.width
                             spacing: Theme.spacingS
-                            DankIcon { name: "warning"; size: 20; color: Theme.error }
+                            DIcon { name: "warning"; size: 20; color: Theme.error }
                             StyledText {
                                 Layout.fillWidth: true
                                 text: "Recording error"
@@ -179,7 +180,7 @@ PopoutComponent {
                                 Layout.preferredHeight: 44
                                 radius: 22
                                 color: root.recorder.isRecording ? Theme.errorHover : Theme.surfaceContainerHighest
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: root.recorder.isRecording ? "fiber_manual_record" : (root.recorder.status === "countdown" ? "timer" : "save")
                                     size: 24
@@ -255,7 +256,7 @@ PopoutComponent {
                             Layout.preferredHeight: 28
                             radius: 14
                             color: refreshMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "refresh"
                                 size: 15
@@ -295,7 +296,7 @@ PopoutComponent {
                                     Layout.preferredHeight: 34
                                     radius: 17
                                     color: root.recorder.selectedOutput === modelData.name ? Theme.primaryContainer : Theme.surfaceContainerHigh
-                                    DankIcon {
+                                    DIcon {
                                         anchors.centerIn: parent
                                         name: "monitor"
                                         size: 18
@@ -321,7 +322,7 @@ PopoutComponent {
                                     }
                                 }
 
-                                DankIcon {
+                                DIcon {
                                     name: root.recorder.selectedOutput === modelData.name ? "radio_button_checked" : "radio_button_unchecked"
                                     size: 18
                                     color: root.recorder.selectedOutput === modelData.name ? Theme.primary : Theme.surfaceVariantText
@@ -413,7 +414,7 @@ PopoutComponent {
                     RowLayout {
                         anchors.centerIn: parent
                         spacing: Theme.spacingS
-                        DankIcon { name: "fiber_manual_record"; size: 19; color: Theme.primaryText }
+                        DIcon { name: "fiber_manual_record"; size: 19; color: Theme.primaryText }
                         StyledText {
                             text: root.recorder.countdownSeconds > 0 ? "Start in " + root.recorder.countdownSeconds + " seconds" : "Start Recording"
                             font.pixelSize: Theme.fontSizeMedium
@@ -451,7 +452,7 @@ PopoutComponent {
                         height: 28
                         radius: 14
                         color: settingsMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
-                        DankIcon { anchors.centerIn: parent; name: "settings"; size: 15; color: Theme.surfaceText }
+                        DIcon { anchors.centerIn: parent; name: "settings"; size: 15; color: Theme.surfaceText }
                         MouseArea {
                             id: settingsMouse
                             anchors.fill: parent

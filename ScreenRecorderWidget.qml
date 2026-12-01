@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "./services" as Services
 
 PluginComponent {
@@ -57,7 +58,7 @@ PluginComponent {
                 height: Theme.iconSize - 4
                 anchors.verticalCenter: parent.verticalCenter
 
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: {
                         if (root.recorder.status === "error") return "warning";
@@ -130,7 +131,7 @@ PluginComponent {
         Column {
             spacing: 1
 
-            DankIcon {
+            DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: root.recorder.isRecording ? "stop_circle" : (root.recorder.status === "error" ? "warning" : "videocam")
                 size: Theme.iconSize - 5
